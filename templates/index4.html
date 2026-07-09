@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block nav %}{% set active = 'orders' %}{% include "partials/admin_nav.html" %}{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div class="title-group">
+        <h1>Order Management</h1>
+        <a href="/admin/orders/add" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Add Order</a>
+    </div>
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search by Order ID, User ID, Status...">
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-scroll">
+        <table class="data-table">
+            <thead>
+                <tr><th>Order ID</th><th>User ID</th><th>Order Date</th><th>Order Status</th><th>Total Amount</th><th>Delete</th><th>Update</th></tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <form action="/admin/orders/update" method="post">
+                        <td><input type="text" value="{{order.order_id}}" name="order_ID" readonly></td>
+                        <td><input type="text" value="{{order.user_id}}" name="user_ID" readonly></td>
+                        <td><input type="date" value="{{order.order_date}}" name="order_date" required></td>
+                        <td><input type="text" value="{{order.order_status}}" name="order_status" required></td>
+                        <td><input type="number" value="{{order.total_amount}}" name="total_amount" min="0" step="0.01" required></td>
+                        <td class="actions-cell"><a href="/admin/orders/delete/{{order.order_id}}" class="btn btn-danger btn-sm btn-block js-delete"><i class="fas fa-trash-alt"></i> Delete</a></td>
+                        <td class="actions-cell"><button type="submit" class="btn btn-primary btn-sm btn-block"><i class="fas fa-save"></i> Update</button></td>
+                    </form>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include "partials/delete_modal.html" %}
+{% endblock %}

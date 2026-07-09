@@ -1,0 +1,10 @@
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+        <h3>Confirm deletion</h3>
+        <p>{{ delete_message or 'Are you sure? This action cannot be undone.' }}</p>
+        <div class="modal-actions">
+            <button class="btn btn-ghost js-cancel" type="button">Cancel</button>
+            <a href="#" class="btn btn-danger js-confirm">Delete</a>
+        </div>
+    </div>
+</div>

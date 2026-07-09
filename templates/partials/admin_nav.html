@@ -1,0 +1,17 @@
+<nav class="admin-nav">
+    <div class="inner">
+        <a class="brand" href="/admin">
+            <i class="fas fa-book-open"></i>Bookstore
+            <small>admin</small>
+        </a>
+        <div class="links">
+            <a href="/admin/users" class="{% if active == 'users' %}active{% endif %}">Users</a>
+            <a href="/admin/books" class="{% if active == 'books' %}active{% endif %}">Books</a>
+            <a href="/admin/cart" class="{% if active == 'cart' %}active{% endif %}">Carts</a>
+            <a href="/admin/orders" class="{% if active == 'orders' %}active{% endif %}">Orders</a>
+            <a href="/admin/order_items" class="{% if active == 'order_items' %}active{% endif %}">Order Items</a>
+            <a href="/">View Store</a>
+        </div>
+        <a class="logout" href="/admin/logout"><i class="fas fa-right-from-bracket"></i> Logout</a>
+    </div>
+</nav>

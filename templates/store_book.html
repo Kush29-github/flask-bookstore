@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block nav %}{% include "partials/store_nav.html" %}{% endblock %}
+
+{% block content %}
+<div class="crumb"><a href="/"><i class="fas fa-arrow-left"></i> Back to catalog</a></div>
+
+<div class="detail">
+    <div class="detail-card">
+        <div class="cover"><span class="cover-title">{{ book.title }}</span></div>
+        <div class="detail-info">
+            <h1>{{ book.title }}</h1>
+            <p class="by">{{ book.publisher }}{% if book.publication_year %} · {{ book.publication_year }}{% endif %}</p>
+            {% if book.genre %}<span class="genre-pill">{{ book.genre }}</span>{% endif %}
+
+            <table class="specs">
+                <tr><td>ISBN</td><td>{{ book.isbn }}</td></tr>
+                <tr><td>Publisher</td><td>{{ book.publisher }}</td></tr>
+                <tr><td>Published</td><td>{{ book.publication_year }}</td></tr>
+                <tr><td>Language</td><td>{{ book.language }}</td></tr>
+                <tr><td>Genre</td><td>{{ book.genre }}</td></tr>
+            </table>
+
+            <span class="price">₹{{ '%.2f'|format(book.price|float) }}</span>
+            {% if book.stock_quantity > 0 %}
+                <p class="stock-in"><i class="fas fa-circle-check"></i> In stock — {{ book.stock_quantity }} available</p>
+                <form class="buy-row" action="/cart/add" method="post">
+                    <input type="hidden" name="isbn" value="{{ book.isbn }}">
+                    <input class="qty-input" type="number" name="quantity" value="1" min="1" max="{{ book.stock_quantity }}">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                </form>
+            {% else %}
+                <p class="stock-out"><i class="fas fa-ban"></i> Currently out of stock</p>
+                <button class="btn disabled" disabled><i class="fas fa-ban"></i> Unavailable</button>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

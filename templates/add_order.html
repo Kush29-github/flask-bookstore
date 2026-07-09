@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block body_class %}centered{% endblock %}
+{% block nav %}<a class="back-fixed" href="/admin/orders"><i class="fas fa-arrow-left"></i> Orders</a>{% endblock %}
+{% block flash %}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Create New Order</h1>
+    <p class="sub">The Order ID is generated automatically.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}{% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}{% endif %}
+    {% endwith %}
+
+    <form action="/admin/orders/add" method="post" id="createOrderForm">
+        <div class="form-group">
+            <label for="user_ID">User ID</label>
+            <div class="input-wrapper">
+                <input type="text" name="user_ID" id="user_ID" class="form-control" placeholder="Enter User ID" required>
+                <i class="fas fa-user icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="order_date">Order Date</label>
+            <div class="input-wrapper">
+                <input type="date" name="order_date" id="order_date" class="form-control" required>
+                <i class="fas fa-calendar-alt icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="order_status">Order Status</label>
+            <div class="input-wrapper">
+                <input type="text" name="order_status" id="order_status" class="form-control" placeholder="e.g., Pending, Shipped" required>
+                <i class="fas fa-info-circle icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="total_amount">Total Amount</label>
+            <div class="input-wrapper">
+                <input type="number" name="total_amount" id="total_amount" class="form-control" placeholder="0.00" min="0" step="0.01" required>
+                <i class="fas fa-rupee-sign icon"></i>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Order</button>
+    </form>
+</div>
+{% endblock %}

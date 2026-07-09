@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block nav %}{% set active = 'books' %}{% include "partials/admin_nav.html" %}{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+    <div class="title-group">
+        <h1>Book Inventory</h1>
+        <a href="/admin/books/add" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Add Book</a>
+    </div>
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search books...">
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-scroll">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ISBN</th><th>Title</th><th>Publisher</th><th>Year</th><th>Genre</th>
+                    <th>Language</th><th>Price (₹)</th><th>Stock</th><th>Delete</th><th>Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <form action="/admin/books/update" method="post">
+                        <td><input type="text" value="{{book.isbn}}" name="isbn" readonly></td>
+                        <td><input type="text" value="{{book.title}}" name="title"></td>
+                        <td><input type="text" value="{{book.publisher}}" name="publisher"></td>
+                        <td><input type="number" value="{{book.publication_year}}" name="publication_year"></td>
+                        <td><input type="text" value="{{book.genre}}" name="genre"></td>
+                        <td><input type="text" value="{{book.language}}" name="language"></td>
+                        <td><input type="number" step="0.01" value="{{book.price}}" name="price"></td>
+                        <td><input type="number" value="{{book.stock_quantity}}" name="stock_quantity"></td>
+                        <td class="actions-cell"><a href="/admin/books/delete/{{book.isbn}}" class="btn btn-danger btn-sm btn-block js-delete"><i class="fas fa-trash-alt"></i> Delete</a></td>
+                        <td class="actions-cell"><button type="submit" class="btn btn-primary btn-sm btn-block"><i class="fas fa-save"></i> Update</button></td>
+                    </form>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include "partials/delete_modal.html" %}
+{% endblock %}

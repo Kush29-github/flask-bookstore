@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block body_class %}centered{% endblock %}
+{% block nav %}<a class="back-fixed" href="/admin/order_items"><i class="fas fa-arrow-left"></i> Order Items</a>{% endblock %}
+{% block flash %}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Add Item to Order</h1>
+    <p class="sub">Attach a book line to an existing order.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="flash {{ 'flash-error' if category == 'error' else '' }}">{{ message }}</div>{% endfor %}{% endif %}
+    {% endwith %}
+
+    <form action="/admin/order_items/add" method="post" id="createOrderItemForm">
+        <div class="form-group">
+            <label for="order_ID">Order ID</label>
+            <div class="input-wrapper">
+                <input type="text" name="order_ID" id="order_ID" class="form-control" placeholder="Enter Order ID" required>
+                <i class="fas fa-hashtag icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="isbn">ISBN</label>
+            <div class="input-wrapper">
+                <input type="text" name="isbn" id="isbn" class="form-control" placeholder="Enter Book ISBN" required>
+                <i class="fas fa-book icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="quantity">Quantity</label>
+            <div class="input-wrapper">
+                <input type="number" name="quantity" id="quantity" class="form-control" placeholder="1" min="1" step="1" required>
+                <i class="fas fa-sort-numeric-up icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="price">Price</label>
+            <div class="input-wrapper">
+                <input type="number" name="price" id="price" class="form-control" placeholder="0.00" min="0" step="0.01" required>
+                <i class="fas fa-rupee-sign icon"></i>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Add Item</button>
+    </form>
+</div>
+{% endblock %}

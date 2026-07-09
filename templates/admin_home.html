@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block nav %}{% include "partials/admin_nav.html" %}{% endblock %}
+
+{% block content %}
+<div class="dash">
+    <h1>Dashboard</h1>
+    <p class="sub">Overview of your bookstore at a glance.</p>
+
+    <div class="stat-grid">
+        <div class="stat-card">
+            <div class="ic ic-green"><i class="fas fa-users"></i></div>
+            <div><div class="value">{{ stats.users }}</div><div class="label">Registered Users</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="ic ic-teal"><i class="fas fa-book"></i></div>
+            <div><div class="value">{{ stats.books }}</div><div class="label">Books in Catalog</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="ic ic-plum"><i class="fas fa-receipt"></i></div>
+            <div><div class="value">{{ stats.orders }}</div><div class="label">Total Orders</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="ic ic-gold"><i class="fas fa-indian-rupee-sign"></i></div>
+            <div><div class="value">₹{{ '%.2f'|format(stats.revenue|float) }}</div><div class="label">Total Revenue</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="ic ic-rust"><i class="fas fa-cart-shopping"></i></div>
+            <div><div class="value">{{ stats.cart_items }}</div><div class="label">Items in Carts</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="ic ic-maroon"><i class="fas fa-triangle-exclamation"></i></div>
+            <div><div class="value">{{ stats.low_stock }}</div><div class="label">Low Stock (&lt; 5)</div></div>
+        </div>
+    </div>
+
+    <h2>Manage</h2>
+    <div class="quick-grid">
+        <a class="quick-card" href="/admin/users"><i class="fas fa-users"></i> Users</a>
+        <a class="quick-card" href="/admin/books"><i class="fas fa-book"></i> Book Inventory</a>
+        <a class="quick-card" href="/admin/cart"><i class="fas fa-cart-shopping"></i> Shopping Carts</a>
+        <a class="quick-card" href="/admin/orders"><i class="fas fa-receipt"></i> Orders</a>
+        <a class="quick-card" href="/admin/order_items"><i class="fas fa-list-check"></i> Order Items</a>
+        <a class="quick-card" href="/admin/books/add"><i class="fas fa-plus"></i> Add a Book</a>
+    </div>
+</div>
+{% endblock %}

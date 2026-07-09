@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block body_class %}centered{% endblock %}
+{% block nav %}<a class="back-fixed" href="/admin/books"><i class="fas fa-arrow-left"></i> Books</a>{% endblock %}
+{% block flash %}{% endblock %}
+
+{% block content %}
+<div class="card wide">
+    <h1>Add a New Book</h1>
+    <p class="sub">Add a title to the catalog.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}{% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}{% endif %}
+    {% endwith %}
+
+    <form action="/admin/books/add" method="post" id="addBookForm">
+        <div class="form-group">
+            <label for="isbn">ISBN</label>
+            <div class="input-wrapper">
+                <input type="text" name="isbn" id="isbn" class="form-control" placeholder="e.g., 978-0321765723" required>
+                <i class="fas fa-barcode icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="title">Title</label>
+            <div class="input-wrapper">
+                <input type="text" name="title" id="title" class="form-control" placeholder="Enter the book title" required>
+                <i class="fas fa-book icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="publisher">Publisher</label>
+            <div class="input-wrapper">
+                <input type="text" name="publisher" id="publisher" class="form-control" placeholder="Enter the publisher's name" required>
+                <i class="fas fa-building icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="publication_year">Publication Year</label>
+            <div class="input-wrapper">
+                <input type="number" name="publication_year" id="publication_year" class="form-control" placeholder="e.g., 2025">
+                <i class="fas fa-calendar-alt icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="genre">Genre</label>
+            <div class="input-wrapper">
+                <input type="text" name="genre" id="genre" class="form-control" placeholder="e.g., Science Fiction">
+                <i class="fas fa-tag icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="language">Language</label>
+            <div class="input-wrapper">
+                <input type="text" name="language" id="language" class="form-control" placeholder="e.g., English">
+                <i class="fas fa-language icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="price">Price</label>
+            <div class="input-wrapper">
+                <input type="number" step="0.01" name="price" id="price" class="form-control" placeholder="e.g., 499.50">
+                <i class="fas fa-rupee-sign icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="stock_quantity">Stock Quantity</label>
+            <div class="input-wrapper">
+                <input type="number" name="stock_quantity" id="stock_quantity" class="form-control" placeholder="e.g., 50">
+                <i class="fas fa-boxes-stacked icon"></i>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Add Book to Inventory</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block body_class %}centered{% endblock %}
+{% block nav %}<a class="back-fixed" href="/"><i class="fas fa-arrow-left"></i> Store</a>{% endblock %}
+{% block flash %}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="badge-emblem"><i class="fas fa-lock"></i></div>
+    <h1>Admin Login</h1>
+    <p class="sub">Restricted area — staff only.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}{% for message in messages %}<div class="flash flash-error">{{ message }}</div>{% endfor %}{% endif %}
+    {% endwith %}
+
+    <form action="/admin/login" method="post">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <div class="input-wrapper">
+                <input type="text" name="username" id="username" class="form-control" placeholder="admin" required>
+                <i class="fas fa-user icon"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+                <input type="password" name="password" id="password" class="form-control" placeholder="••••••••" required>
+                <i class="fas fa-key icon"></i>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+    </form>
+</div>
+{% endblock %}

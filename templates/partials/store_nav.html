@@ -1,0 +1,22 @@
+<nav class="store-nav">
+    <div class="inner">
+        <a class="brand" href="/">
+            <i class="fas fa-book-open"></i>The Bookstore
+            <small>est. 2025</small>
+        </a>
+        <div class="nav-actions">
+            <a href="/"><i class="fas fa-store"></i> Browse</a>
+            <a class="cart-link" href="/cart">
+                <i class="fas fa-cart-shopping"></i> Cart
+                {% if cart_count > 0 %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
+            </a>
+            {% if current_user_name %}
+                <span class="nav-user"><i class="fas fa-user"></i> {{ current_user_name }}</span>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Sign up</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block nav %}{% include "partials/store_nav.html" %}{% endblock %}
+
+{% block content %}
+<div class="page">
+    <h1 style="font-size:30px;margin-bottom:20px;">Your Cart</h1>
+
+    {% if items %}
+    <div class="panel">
+        <div class="cart-head">
+            <div>Item</div><div>Quantity</div><div>Unit Price</div><div class="cell-right">Subtotal</div><div></div>
+        </div>
+        {% for item in items %}
+        <div class="cart-row">
+            <div>
+                <a class="item-title" href="/book/{{ item.isbn }}">{{ item.title }}</a>
+                <div class="item-sub">{{ item.isbn }}</div>
+            </div>
+            <form class="qty-form" action="/cart/update" method="post">
+                <input type="hidden" name="isbn" value="{{ item.isbn }}">
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.stock_quantity }}">
+                <button type="submit" title="Update"><i class="fas fa-rotate"></i></button>
+            </form>
+            <div>₹{{ '%.2f'|format(item.price|float) }}</div>
+            <div class="subtotal">₹{{ '%.2f'|format(item.subtotal|float) }}</div>
+            <form action="/cart/remove" method="post">
+                <input type="hidden" name="isbn" value="{{ item.isbn }}">
+                <button class="icon-btn" type="submit" title="Remove"><i class="fas fa-trash-alt"></i></button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="cart-summary">
+        <div class="cart-total"><span>Total</span>₹{{ '%.2f'|format(total|float) }}</div>
+        <a class="btn btn-secondary" href="/checkout"><i class="fas fa-lock"></i> Proceed to Checkout</a>
+    </div>
+    {% else %}
+    <div class="empty">
+        <div><i class="fas fa-cart-shopping"></i></div>
+        <p>Your cart is empty.</p>
+        <a href="/"><i class="fas fa-arrow-left"></i> Continue shopping</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
